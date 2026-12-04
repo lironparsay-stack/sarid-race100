@@ -1,7 +1,7 @@
 // קובץ זה נוצר אוטומטית על ידי scripts/build-data.js. אל תערכו אותו ידנית.
 // לעדכון: ערכו את race100-videos.xlsx או data/pairs.json והריצו: npm run update
 window.RACE_DATA = {
-  "generatedAt": "2026-11-21T19:55:07.857Z",
+  "generatedAt": "2026-12-04T10:28:38.287Z",
   "hero": null,
   "partA": [
     {
@@ -167,7 +167,18 @@ window.RACE_DATA = {
       "thumb": "assets/thumbs/16.jpg"
     }
   ],
-  "auditions": [],
+  "auditions": [
+    {
+      "num": 17,
+      "title": "האודישנים",
+      "meta": "לפני המירוץ",
+      "desc": "",
+      "duration": "",
+      "driveId": "1RCoQMGl2WeapySdJfAS5FX4FJyqkrqnT",
+      "youtubeId": null,
+      "thumb": "assets/thumbs/17.jpg"
+    }
+  ],
   "pairs": [
     {
       "num": 1,

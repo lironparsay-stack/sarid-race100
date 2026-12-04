@@ -68,7 +68,7 @@ function normalizeDuration(v) {
 // "חלק א'" -> A, "חלק ב'" -> B, anything mentioning אודישן -> auditions.
 function normalizePart(v) {
   const s = clean(v);
-  if (/אודישן/.test(s)) return 'auditions';
+  if (/אודיש[נן]/.test(s)) return 'auditions';
   if (/ב['׳]?\s*$/.test(s) || /חלק\s*ב/.test(s)) return 'B';
   if (/א['׳]?\s*$/.test(s) || /חלק\s*א/.test(s)) return 'A';
   return '';
