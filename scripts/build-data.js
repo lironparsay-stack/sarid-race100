@@ -41,6 +41,16 @@ function readPairs() {
     }));
 }
 
+// Gallery: every assets/gallery/thumbs/NNN.jpg that also has assets/gallery/full/NNN.jpg, in name order.
+function readGallery() {
+  const dir = path.join(ROOT, 'assets', 'gallery', 'thumbs');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter(f => /\.(jpe?g|png|webp)$/i.test(f) && exists(path.join('assets', 'gallery', 'full', f)))
+    .sort()
+    .map(f => ({ thumb: 'assets/gallery/thumbs/' + f, full: 'assets/gallery/full/' + f }));
+}
+
 function main() {
   const videos = readVideos();
   const out = { A: [], B: [], auditions: [] };
@@ -63,6 +73,7 @@ function main() {
 
   const hero = HERO_CANDIDATES.find(exists) || null;
   const pairs = readPairs();
+  const gallery = readGallery();
 
   const data = {
     generatedAt: new Date().toISOString(),
@@ -71,6 +82,7 @@ function main() {
     partB: out.B,
     auditions: out.auditions,
     pairs,
+    gallery,
   };
 
   const js =
@@ -86,6 +98,7 @@ function main() {
   console.log(`נכתב data.js:`);
   console.log(`  חלק א': ${out.A.length} סרטונים · חלק ב': ${out.B.length} · אודישנים: ${out.auditions.length}`);
   console.log(`  עם קישור לצפייה: ${withId}/${all.length} (מתוכם יוטיוב: ${withYt}) · עם תמונה ממוזערת: ${withThumb}/${all.length}`);
+  console.log(`  גלריה: ${gallery.length} תמונות`);
   console.log(`  זוגות: ${pairs.length} · תמונת רקע: ${hero || 'אין (ישמש גרדיאנט / תמונה ממוזערת)'}`);
   for (const w of warnings) console.warn('  אזהרה: ' + w);
 }

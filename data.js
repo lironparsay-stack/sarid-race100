@@ -1,7 +1,7 @@
 // קובץ זה נוצר אוטומטית על ידי scripts/build-data.js. אל תערכו אותו ידנית.
 // לעדכון: ערכו את race100-videos.xlsx או data/pairs.json והריצו: npm run update
 window.RACE_DATA = {
-  "generatedAt": "2026-12-04T10:28:38.287Z",
+  "generatedAt": "2026-12-14T18:44:50.054Z",
   "hero": null,
   "partA": [
     {
@@ -359,6 +359,408 @@ window.RACE_DATA = {
         "זוהר הרוש"
       ],
       "youtubeId": "aqZIcckwegw"
+    }
+  ],
+  "gallery": [
+    {
+      "thumb": "assets/gallery/thumbs/001.jpg",
+      "full": "assets/gallery/full/001.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/002.jpg",
+      "full": "assets/gallery/full/002.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/003.jpg",
+      "full": "assets/gallery/full/003.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/004.jpg",
+      "full": "assets/gallery/full/004.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/005.jpg",
+      "full": "assets/gallery/full/005.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/006.jpg",
+      "full": "assets/gallery/full/006.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/007.jpg",
+      "full": "assets/gallery/full/007.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/008.jpg",
+      "full": "assets/gallery/full/008.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/009.jpg",
+      "full": "assets/gallery/full/009.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/010.jpg",
+      "full": "assets/gallery/full/010.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/011.jpg",
+      "full": "assets/gallery/full/011.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/012.jpg",
+      "full": "assets/gallery/full/012.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/013.jpg",
+      "full": "assets/gallery/full/013.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/014.jpg",
+      "full": "assets/gallery/full/014.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/015.jpg",
+      "full": "assets/gallery/full/015.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/016.jpg",
+      "full": "assets/gallery/full/016.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/017.jpg",
+      "full": "assets/gallery/full/017.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/018.jpg",
+      "full": "assets/gallery/full/018.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/019.jpg",
+      "full": "assets/gallery/full/019.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/020.jpg",
+      "full": "assets/gallery/full/020.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/021.jpg",
+      "full": "assets/gallery/full/021.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/022.jpg",
+      "full": "assets/gallery/full/022.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/023.jpg",
+      "full": "assets/gallery/full/023.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/024.jpg",
+      "full": "assets/gallery/full/024.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/025.jpg",
+      "full": "assets/gallery/full/025.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/026.jpg",
+      "full": "assets/gallery/full/026.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/027.jpg",
+      "full": "assets/gallery/full/027.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/028.jpg",
+      "full": "assets/gallery/full/028.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/029.jpg",
+      "full": "assets/gallery/full/029.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/030.jpg",
+      "full": "assets/gallery/full/030.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/031.jpg",
+      "full": "assets/gallery/full/031.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/032.jpg",
+      "full": "assets/gallery/full/032.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/033.jpg",
+      "full": "assets/gallery/full/033.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/034.jpg",
+      "full": "assets/gallery/full/034.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/035.jpg",
+      "full": "assets/gallery/full/035.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/036.jpg",
+      "full": "assets/gallery/full/036.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/037.jpg",
+      "full": "assets/gallery/full/037.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/038.jpg",
+      "full": "assets/gallery/full/038.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/039.jpg",
+      "full": "assets/gallery/full/039.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/040.jpg",
+      "full": "assets/gallery/full/040.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/041.jpg",
+      "full": "assets/gallery/full/041.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/042.jpg",
+      "full": "assets/gallery/full/042.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/043.jpg",
+      "full": "assets/gallery/full/043.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/044.jpg",
+      "full": "assets/gallery/full/044.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/045.jpg",
+      "full": "assets/gallery/full/045.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/046.jpg",
+      "full": "assets/gallery/full/046.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/047.jpg",
+      "full": "assets/gallery/full/047.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/048.jpg",
+      "full": "assets/gallery/full/048.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/049.jpg",
+      "full": "assets/gallery/full/049.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/050.jpg",
+      "full": "assets/gallery/full/050.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/051.jpg",
+      "full": "assets/gallery/full/051.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/052.jpg",
+      "full": "assets/gallery/full/052.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/053.jpg",
+      "full": "assets/gallery/full/053.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/054.jpg",
+      "full": "assets/gallery/full/054.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/055.jpg",
+      "full": "assets/gallery/full/055.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/056.jpg",
+      "full": "assets/gallery/full/056.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/057.jpg",
+      "full": "assets/gallery/full/057.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/058.jpg",
+      "full": "assets/gallery/full/058.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/059.jpg",
+      "full": "assets/gallery/full/059.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/060.jpg",
+      "full": "assets/gallery/full/060.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/061.jpg",
+      "full": "assets/gallery/full/061.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/062.jpg",
+      "full": "assets/gallery/full/062.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/063.jpg",
+      "full": "assets/gallery/full/063.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/064.jpg",
+      "full": "assets/gallery/full/064.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/065.jpg",
+      "full": "assets/gallery/full/065.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/066.jpg",
+      "full": "assets/gallery/full/066.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/067.jpg",
+      "full": "assets/gallery/full/067.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/068.jpg",
+      "full": "assets/gallery/full/068.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/069.jpg",
+      "full": "assets/gallery/full/069.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/070.jpg",
+      "full": "assets/gallery/full/070.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/071.jpg",
+      "full": "assets/gallery/full/071.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/072.jpg",
+      "full": "assets/gallery/full/072.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/073.jpg",
+      "full": "assets/gallery/full/073.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/074.jpg",
+      "full": "assets/gallery/full/074.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/075.jpg",
+      "full": "assets/gallery/full/075.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/076.jpg",
+      "full": "assets/gallery/full/076.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/077.jpg",
+      "full": "assets/gallery/full/077.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/078.jpg",
+      "full": "assets/gallery/full/078.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/079.jpg",
+      "full": "assets/gallery/full/079.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/080.jpg",
+      "full": "assets/gallery/full/080.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/081.jpg",
+      "full": "assets/gallery/full/081.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/082.jpg",
+      "full": "assets/gallery/full/082.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/083.jpg",
+      "full": "assets/gallery/full/083.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/084.jpg",
+      "full": "assets/gallery/full/084.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/085.jpg",
+      "full": "assets/gallery/full/085.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/086.jpg",
+      "full": "assets/gallery/full/086.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/087.jpg",
+      "full": "assets/gallery/full/087.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/088.jpg",
+      "full": "assets/gallery/full/088.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/089.jpg",
+      "full": "assets/gallery/full/089.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/090.jpg",
+      "full": "assets/gallery/full/090.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/091.jpg",
+      "full": "assets/gallery/full/091.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/092.jpg",
+      "full": "assets/gallery/full/092.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/093.jpg",
+      "full": "assets/gallery/full/093.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/094.jpg",
+      "full": "assets/gallery/full/094.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/095.jpg",
+      "full": "assets/gallery/full/095.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/096.jpg",
+      "full": "assets/gallery/full/096.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/097.jpg",
+      "full": "assets/gallery/full/097.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/098.jpg",
+      "full": "assets/gallery/full/098.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/099.jpg",
+      "full": "assets/gallery/full/099.jpg"
+    },
+    {
+      "thumb": "assets/gallery/thumbs/100.jpg",
+      "full": "assets/gallery/full/100.jpg"
     }
   ]
 };

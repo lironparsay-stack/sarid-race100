@@ -37,6 +37,7 @@
       <a href="#auditions" data-tab-link="auditions">האודישנים</a>
       <a href="#part-a" data-tab-link="part-a">חלק א'</a>
       <a href="#part-b" data-tab-link="part-b">חלק ב'</a>
+      <a href="#gallery" data-tab-link="gallery">תמונות</a>
     </nav>
   </header>
 
@@ -64,6 +65,7 @@
         <button role="tab" id="tab-auditions" aria-controls="panel-auditions" data-tab="auditions">האודישנים</button>
         <button role="tab" id="tab-part-a" aria-controls="panel-part-a" data-tab="part-a">חלק א'</button>
         <button role="tab" id="tab-part-b" aria-controls="panel-part-b" data-tab="part-b">חלק ב'</button>
+        <button role="tab" id="tab-gallery" aria-controls="panel-gallery" data-tab="gallery">תמונות</button>
       </div>
     </div>
 
@@ -78,6 +80,9 @@
     </section>
     <section role="tabpanel" id="panel-part-b" aria-labelledby="tab-part-b" class="panel" tabindex="0" hidden>
       <ul class="grid-cards" data-list="partB"></ul>
+    </section>
+    <section role="tabpanel" id="panel-gallery" aria-labelledby="tab-gallery" class="panel" tabindex="0" hidden>
+      <ul class="grid-gallery" id="gallery-grid"></ul>
     </section>
   </main>
 
@@ -115,6 +120,18 @@
         <button type="button" class="nav-btn" id="player-next">הבא <span aria-hidden="true">←</span></button>
       </div>
     </div>
+  </div>
+
+  <!-- 6. Photo lightbox -->
+  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="צפייה בתמונה" hidden>
+    <div class="modal-backdrop" data-lb-close></div>
+    <figure class="lb-figure">
+      <img id="lb-img" alt="">
+    </figure>
+    <button type="button" class="icon-btn lb-close" id="lb-close" aria-label="סגירה" data-lb-close>✕</button>
+    <button type="button" class="lb-arrow lb-prev" id="lb-prev" aria-label="התמונה הקודמת">→</button>
+    <button type="button" class="lb-arrow lb-next" id="lb-next" aria-label="התמונה הבאה">←</button>
+    <span class="lb-pos" id="lb-pos" aria-live="polite"></span>
   </div>
 
   <script src="data.js"></script>

@@ -4,7 +4,7 @@
 
   var DATA = window.RACE_DATA || { partA: [], partB: [], auditions: [], pairs: [], hero: null };
   var LOGO = 'assets/logo.webp';
-  var TABS = ['pairs', 'auditions', 'part-a', 'part-b'];
+  var TABS = ['pairs', 'auditions', 'part-a', 'part-b', 'gallery'];
 
   // ---------- Normalize data into card items ----------
   function videoItem(v) {
@@ -328,9 +328,105 @@
     });
   }
 
+  // ---------- Photo gallery + lightbox ----------
+  var gallery = DATA.gallery || [];
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbPos = document.getElementById('lb-pos');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbClose = document.getElementById('lb-close');
+  var lbState = { index: -1, opener: null };
+
+  function renderGallery() {
+    var ul = document.getElementById('gallery-grid');
+    if (!ul) return;
+    ul.textContent = '';
+    if (!gallery.length) {
+      var empty = el('li', 'empty-state');
+      var img = el('img');
+      img.src = LOGO;
+      img.alt = '';
+      empty.appendChild(img);
+      empty.appendChild(el('span', null, 'התמונות יעלו בקרוב'));
+      ul.appendChild(empty);
+      return;
+    }
+    gallery.forEach(function (g, i) {
+      var li = el('li');
+      var btn = el('button', 'gal-item');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'תמונה ' + (i + 1) + ' מתוך ' + gallery.length);
+      var img = el('img');
+      img.src = g.thumb;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      btn.appendChild(img);
+      btn.addEventListener('click', function () { openLightbox(i, btn); });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+  }
+
+  function lbShow(i) {
+    if (i < 0 || i >= gallery.length) return;
+    lbState.index = i;
+    lbImg.src = gallery[i].full;
+    lbPos.textContent = (i + 1) + ' / ' + gallery.length;
+    lbPrev.disabled = i <= 0;
+    lbNext.disabled = i >= gallery.length - 1;
+    // Preload neighbours for smooth browsing
+    [i - 1, i + 1].forEach(function (j) { if (gallery[j]) { var p = new Image(); p.src = gallery[j].full; } });
+  }
+  function openLightbox(i, opener) {
+    lbState.opener = opener || document.activeElement;
+    lb.hidden = false;
+    document.body.classList.add('modal-open');
+    lbShow(i);
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.classList.remove('modal-open');
+    if (lbState.opener && document.contains(lbState.opener)) lbState.opener.focus();
+  }
+  function setupLightbox() {
+    lb.querySelectorAll('[data-lb-close]').forEach(function (n) { n.addEventListener('click', closeLightbox); });
+    lbPrev.addEventListener('click', function () { lbShow(lbState.index - 1); });
+    lbNext.addEventListener('click', function () { lbShow(lbState.index + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); return; }
+      // RTL: ← (left) = next, → (right) = previous
+      if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(lbState.index + 1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(lbState.index - 1); return; }
+      if (e.key === 'Tab') {
+        var f = [lbClose, lbPrev, lbNext].filter(function (n) { return !n.disabled; });
+        var k = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    // Swipe on touch screens (RTL: swipe right = next)
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) < 40) return;
+      lbShow(lbState.index + (dx > 0 ? 1 : -1));
+    });
+  }
+
   // ---------- Init ----------
   renderLists();
   setupHero();
   setupTabs();
   setupPlayer();
+  renderGallery();
+  setupLightbox();
 })();
