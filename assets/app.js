@@ -56,12 +56,18 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function placeholder(num) {
-    var ph = el('span', 'placeholder');
+  // Fallback when a card has no image (or it fails to load): logo + the card's name in light text on a dark background.
+  function placeholder(num, title) {
+    var ph = el('span', 'placeholder' + (title ? ' has-title' : ''));
     var img = el('img');
     img.src = LOGO;
     img.alt = '';
     ph.appendChild(img);
+    if (title) {
+      var t = el('span', 'ph-title', title);
+      t.setAttribute('aria-hidden', 'true'); // the card's own title already says it
+      ph.appendChild(t);
+    }
     if (num) ph.appendChild(el('span', 'ph-num', String(num)));
     return ph;
   }
@@ -87,10 +93,10 @@
       img.alt = '';
       img.loading = 'lazy';
       img.decoding = 'async';
-      img.addEventListener('error', function () { img.replaceWith(placeholder(item.race ? item.num : null)); });
+      img.addEventListener('error', function () { img.replaceWith(placeholder(item.race ? item.num : null, item.title)); });
       thumb.appendChild(img);
     } else {
-      thumb.appendChild(placeholder(item.race ? item.num : null));
+      thumb.appendChild(placeholder(item.race ? item.num : null, item.title));
     }
     if (item.duration && playable) {
       var b = el('span', 'badge', item.duration);
