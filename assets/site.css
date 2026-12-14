@@ -358,6 +358,18 @@ img { max-width: 100%; }
 .gal-item:hover img, .gal-item:focus-visible img { transform: scale(1.04); }
 .gal-item:focus-visible { outline: 3px solid var(--race-yellow); outline-offset: 2px; }
 
+/* Gallery filter buttons (same pill style as the player's nav buttons) */
+.gal-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 24px; }
+.gal-filter {
+  height: 40px; padding: 0 18px; border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .35); background: transparent;
+  color: var(--text-dim); font: 500 17px/1 'Rubik', sans-serif; cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.gal-filter:hover { color: #fff; border-color: rgba(255, 255, 255, .6); }
+.gal-filter[aria-pressed="true"] { background: #fff; border-color: #fff; color: #1F2540; font-weight: 600; }
+@media (max-width: 767px) { .gal-filters { gap: 8px; margin: -8px 0 16px; } .gal-filter { height: 36px; padding: 0 14px; font-size: 15px; } }
+
 /* ---------- Lightbox ---------- */
 .lightbox { padding: 0; }
 .lb-figure { position: relative; margin: 0; max-width: 100vw; max-height: 100vh; display: flex; align-items: center; justify-content: center; pointer-events: none; }

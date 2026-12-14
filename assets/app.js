@@ -343,11 +343,43 @@
   var lbClose = document.getElementById('lb-close');
   var lbState = { index: -1, opener: null };
 
+  // Filters: הכול / חלק א' / חלק ב' / אודישנים. A part button shows only when some photo is assigned to it
+  // (data/gallery-parts.json). The lightbox browses the photos of the current filter.
+  var GAL_FILTERS = [
+    { key: 'all', label: 'הכול' },
+    { key: 'A', label: "חלק א'" },
+    { key: 'B', label: "חלק ב'" },
+    { key: 'auditions', label: 'אודישנים' },
+  ];
+  var galView = gallery.slice();
+
+  function renderGalleryFilters() {
+    var bar = document.getElementById('gallery-filters');
+    if (!bar) return;
+    var shown = GAL_FILTERS.filter(function (f) {
+      return f.key === 'all' || gallery.some(function (g) { return g.part === f.key; });
+    });
+    bar.textContent = '';
+    bar.hidden = !gallery.length || shown.length < 2; // only "הכול" → nothing to choose yet
+    shown.forEach(function (f) {
+      var b = el('button', 'gal-filter', f.label);
+      b.type = 'button';
+      b.setAttribute('data-filter', f.key);
+      b.setAttribute('aria-pressed', f.key === 'all' ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        bar.querySelectorAll('.gal-filter').forEach(function (n) { n.setAttribute('aria-pressed', n === b ? 'true' : 'false'); });
+        galView = f.key === 'all' ? gallery.slice() : gallery.filter(function (g) { return g.part === f.key; });
+        renderGallery();
+      });
+      bar.appendChild(b);
+    });
+  }
+
   function renderGallery() {
     var ul = document.getElementById('gallery-grid');
     if (!ul) return;
     ul.textContent = '';
-    if (!gallery.length) {
+    if (!galView.length) {
       var empty = el('li', 'empty-state');
       var img = el('img');
       img.src = LOGO;
@@ -357,11 +389,11 @@
       ul.appendChild(empty);
       return;
     }
-    gallery.forEach(function (g, i) {
+    galView.forEach(function (g, i) {
       var li = el('li');
       var btn = el('button', 'gal-item');
       btn.type = 'button';
-      btn.setAttribute('aria-label', 'תמונה ' + (i + 1) + ' מתוך ' + gallery.length);
+      btn.setAttribute('aria-label', 'תמונה ' + (i + 1) + ' מתוך ' + galView.length);
       var img = el('img');
       img.src = g.thumb;
       img.alt = '';
@@ -375,14 +407,14 @@
   }
 
   function lbShow(i) {
-    if (i < 0 || i >= gallery.length) return;
+    if (i < 0 || i >= galView.length) return;
     lbState.index = i;
-    lbImg.src = gallery[i].full;
-    lbPos.textContent = (i + 1) + ' / ' + gallery.length;
+    lbImg.src = galView[i].full;
+    lbPos.textContent = (i + 1) + ' / ' + galView.length;
     lbPrev.disabled = i <= 0;
-    lbNext.disabled = i >= gallery.length - 1;
+    lbNext.disabled = i >= galView.length - 1;
     // Preload neighbours for smooth browsing
-    [i - 1, i + 1].forEach(function (j) { if (gallery[j]) { var p = new Image(); p.src = gallery[j].full; } });
+    [i - 1, i + 1].forEach(function (j) { if (galView[j]) { var p = new Image(); p.src = galView[j].full; } });
   }
   function openLightbox(i, opener) {
     lbState.opener = opener || document.activeElement;
@@ -432,6 +464,7 @@
   setupHero();
   setupTabs();
   setupPlayer();
+  renderGalleryFilters();
   renderGallery();
   setupLightbox();
 })();
