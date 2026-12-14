@@ -115,6 +115,7 @@ img { max-width: 100%; }
 .hero--compact::after { display: none; }
 .hero--compact .hero-content {
   width: auto; max-width: 980px;
+  margin-left: var(--pad);
   padding: 40px 0;
   display: grid; grid-template-columns: auto 1fr; align-items: center;
   column-gap: 40px; row-gap: 16px;
