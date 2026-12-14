@@ -1,7 +1,7 @@
 // קובץ זה נוצר אוטומטית על ידי scripts/build-data.js. אל תערכו אותו ידנית.
 // לעדכון: ערכו את race100-videos.xlsx או data/pairs.json והריצו: npm run update
 window.RACE_DATA = {
-  "generatedAt": "2026-12-14T20:54:52.685Z",
+  "generatedAt": "2026-12-14T20:54:53.033Z",
   "hero": null,
   "partA": [
     {
@@ -17,7 +17,7 @@ window.RACE_DATA = {
     },
     {
       "num": 2,
-      "title": "משימת הגיוס",
+      "title": "הגיוס",
       "meta": "משימה 1",
       "desc": "",
       "history": "",
@@ -28,7 +28,7 @@ window.RACE_DATA = {
     },
     {
       "num": 3,
-      "title": "משימת הקבוצות",
+      "title": "הקבוצות",
       "meta": "משימה 2",
       "desc": "",
       "history": "",
@@ -39,7 +39,7 @@ window.RACE_DATA = {
     },
     {
       "num": 4,
-      "title": "משימת הבובתיק",
+      "title": "הבובתיק",
       "meta": "משימה 3",
       "desc": "",
       "history": "",
@@ -50,7 +50,7 @@ window.RACE_DATA = {
     },
     {
       "num": 5,
-      "title": "משימת הרפת",
+      "title": "הרפת",
       "meta": "משימה 4",
       "desc": "",
       "history": "",
@@ -61,7 +61,7 @@ window.RACE_DATA = {
     },
     {
       "num": 6,
-      "title": "משימת חדר האוכל",
+      "title": "חדר האוכל",
       "meta": "משימה 5",
       "desc": "",
       "history": "",
@@ -72,8 +72,8 @@ window.RACE_DATA = {
     },
     {
       "num": 7,
-      "title": "משימת צומת - תרבות - שיר הגורן",
-      "meta": "משימה 6",
+      "title": "שיר הגורן",
+      "meta": "משימה 6 · צומת תרבות",
       "desc": "",
       "history": "",
       "duration": "",
@@ -83,8 +83,8 @@ window.RACE_DATA = {
     },
     {
       "num": 8,
-      "title": "משימת צומת - תרבות - ריקוד שבועות",
-      "meta": "משימה 7",
+      "title": "ריקוד שבועות",
+      "meta": "משימה 7 · צומת תרבות",
       "desc": "",
       "history": "",
       "duration": "",
@@ -94,7 +94,7 @@ window.RACE_DATA = {
     },
     {
       "num": 9,
-      "title": "משימת בית המשרדים",
+      "title": "בית המשרדים",
       "meta": "משימה 8",
       "desc": "",
       "history": "",
@@ -129,7 +129,7 @@ window.RACE_DATA = {
     },
     {
       "num": 12,
-      "title": "משימת חורשת המשקפיים",
+      "title": "חורשת המשקפיים",
       "meta": "משימה 9",
       "desc": "",
       "history": "",
@@ -140,8 +140,8 @@ window.RACE_DATA = {
     },
     {
       "num": 13,
-      "title": "משימת דו-קרב - עריכה וחיסול כסאות",
-      "meta": "משימה 10",
+      "title": "עריכה וחיסול כסאות",
+      "meta": "משימה 10 · דו-קרב",
       "desc": "",
       "history": "",
       "duration": "",
@@ -151,8 +151,8 @@ window.RACE_DATA = {
     },
     {
       "num": 14,
-      "title": "משימת הבנייה - טיפוס על קיר",
-      "meta": "משימה 11",
+      "title": "טיפוס על קיר",
+      "meta": "משימה 11 · הבנייה",
       "desc": "",
       "history": "",
       "duration": "",
@@ -162,7 +162,7 @@ window.RACE_DATA = {
     },
     {
       "num": 15,
-      "title": "משימת הלינה המשותפת",
+      "title": "הלינה המשותפת",
       "meta": "משימה 12",
       "desc": "",
       "history": "",
@@ -173,8 +173,8 @@ window.RACE_DATA = {
     },
     {
       "num": 16,
-      "title": "שטיח הסיום ואירוע הגמר",
-      "meta": "סיום",
+      "title": "שטיח הסיום",
+      "meta": "סיום · אירוע הגמר",
       "desc": "",
       "history": "",
       "duration": "",
