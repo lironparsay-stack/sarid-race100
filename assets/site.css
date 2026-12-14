@@ -10,7 +10,6 @@
   --race-red: #FF4B3E;
   --race-teal: #2EC4B6;
   --radius: 15px;
-  --header-h: 72px;
   --pad: 80px;
   --ease: cubic-bezier(0.33, 1, 0.68, 1);
 }
@@ -47,17 +46,6 @@ img { max-width: 100%; }
   border-radius: 6px;
 }
 
-/* ---------- Header ---------- */
-.site-header {
-  position: relative; z-index: 40;
-  height: var(--header-h);
-  background: var(--header);
-  display: flex; align-items: center; gap: 40px;
-  padding: 0 var(--pad);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
-}
-.brand { display: flex; align-items: center; flex-shrink: 0; }
-.brand img { height: 58px; width: auto; display: block; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -309,8 +297,7 @@ img { max-width: 100%; }
   :root { --pad: 32px; }
 }
 @media (max-width: 767px) {
-  :root { --pad: 16px; --header-h: 60px; }
-  .brand img { height: 46px; }
+  :root { --pad: 16px; }
   /* Hero: text over the bottom of the image with a vertical gradient */
   .hero { min-height: 0; align-items: flex-end; }
   .hero::after {
