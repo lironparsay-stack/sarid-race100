@@ -167,12 +167,15 @@
       document.getElementById(btn.getAttribute('aria-controls')).hidden = !on;
       if (on && opts.focus) btn.focus();
     });
-    document.querySelectorAll('[data-tab-link]').forEach(function (a) {
-      a.setAttribute('aria-current', a.getAttribute('data-tab-link') === name ? 'true' : 'false');
-    });
     if (opts.updateHash && location.hash !== '#' + name) {
       history.replaceState(null, '', '#' + name);
     }
+  }
+
+  // When the sticky tab bar is pinned (page scrolled past it), jump back to the start of the new tab's content.
+  function scrollToTabsIfStuck() {
+    var main = document.getElementById('main');
+    if (main.getBoundingClientRect().top < 0) main.scrollIntoView({ block: 'start' });
   }
 
   function tabFromHash() {
@@ -184,6 +187,7 @@
     tabButtons.forEach(function (btn, i) {
       btn.addEventListener('click', function () {
         selectTab(btn.getAttribute('data-tab'), { updateHash: true });
+        scrollToTabsIfStuck();
       });
       btn.addEventListener('keydown', function (e) {
         // RTL: ArrowLeft moves forward (to the next tab on the left), ArrowRight moves back.
@@ -203,14 +207,6 @@
       if (!t) return;
       selectTab(t);
       document.getElementById('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    // Header links: also scroll when the hash is already the same tab
-    document.querySelectorAll('[data-tab-link]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        if (location.hash === a.getAttribute('href')) {
-          document.getElementById('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
     });
 
     selectTab(tabFromHash() || TABS[0]);
