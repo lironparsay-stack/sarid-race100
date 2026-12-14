@@ -81,6 +81,9 @@ img { max-width: 100%; }
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
 }
 .hero-logo { width: 240px; height: auto; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .5)); }
+/* Hero text: one phrase per line on wide screens; balanced wrapping on phones */
+.hero-desc { text-wrap: balance; }
+@media (max-width: 767px) { .hero-desc .br-wide { display: none; } }
 .hero-title { margin: 0; font-size: 52px; font-weight: 700; line-height: 1.1; color: var(--text); text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
 .hero-stats { margin: -8px 0 0; font-size: 20px; font-weight: 500; color: var(--race-yellow); }
 .hero-desc { margin: 0; font-size: 21px; line-height: 1.55; color: var(--text); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
