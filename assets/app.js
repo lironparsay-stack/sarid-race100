@@ -21,6 +21,7 @@
       history: v.history || '',
       duration: v.duration || '',
       thumb: v.thumb || (yt ? 'https://img.youtube.com/vi/' + encodeURIComponent(yt) + '/hqdefault.jpg' : null),
+      alt: 'תמונה מתוך הסרטון: ' + v.title,
     };
   }
   function pairItem(p) {
@@ -33,6 +34,7 @@
       desc: '',
       duration: '',
       thumb: p.youtubeId ? 'https://img.youtube.com/vi/' + encodeURIComponent(p.youtubeId) + '/hqdefault.jpg' : null,
+      alt: 'הזוג ' + p.team + ((p.members || []).length ? ': ' + p.members.join(' ו') : ''),
     };
   }
 
@@ -91,7 +93,7 @@
     if (item.thumb) {
       var img = el('img', 'cover');
       img.src = item.thumb;
-      img.alt = '';
+      img.alt = item.alt || item.title;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.addEventListener('error', function () { img.replaceWith(placeholder(item.race ? item.num : null, item.title)); });
