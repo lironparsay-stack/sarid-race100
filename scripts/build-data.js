@@ -8,7 +8,8 @@ const { ROOT, readVideos, clean } = require('./lib');
 
 const PAIRS_FILE = path.join(ROOT, 'data', 'pairs.json');
 const OUT_FILE = path.join(ROOT, 'data.js');
-const HERO_CANDIDATES = ['assets/hero.jpg', 'assets/hero.jpeg', 'assets/hero.png', 'assets/hero.webp'];
+// Hero background photo: put it at assets/hero/hero.jpg (older location assets/hero.jpg still works).
+const HERO_CANDIDATES = ['assets/hero/hero.jpg', 'assets/hero/hero.webp', 'assets/hero.jpg', 'assets/hero.jpeg', 'assets/hero.png', 'assets/hero.webp'];
 
 const exists = rel => fs.existsSync(path.join(ROOT, rel));
 
@@ -99,7 +100,7 @@ function main() {
   console.log(`  חלק א': ${out.A.length} סרטונים · חלק ב': ${out.B.length} · אודישנים: ${out.auditions.length}`);
   console.log(`  עם קישור לצפייה: ${withId}/${all.length} (מתוכם יוטיוב: ${withYt}) · עם תמונה ממוזערת: ${withThumb}/${all.length}`);
   console.log(`  גלריה: ${gallery.length} תמונות`);
-  console.log(`  זוגות: ${pairs.length} · תמונת רקע: ${hero || 'אין (ישמש גרדיאנט / תמונה ממוזערת)'}`);
+  console.log(`  זוגות: ${pairs.length} · תמונת רקע: ${hero || 'אין (ישמש גרדיאנט). להוספה: assets/hero/hero.jpg'}`);
   for (const w of warnings) console.warn('  אזהרה: ' + w);
 }
 

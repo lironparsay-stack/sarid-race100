@@ -1,7 +1,7 @@
 // קובץ זה נוצר אוטומטית על ידי scripts/build-data.js. אל תערכו אותו ידנית.
 // לעדכון: ערכו את race100-videos.xlsx או data/pairs.json והריצו: npm run update
 window.RACE_DATA = {
-  "generatedAt": "2026-12-14T18:44:50.054Z",
+  "generatedAt": "2026-12-14T20:52:57.135Z",
   "hero": null,
   "partA": [
     {

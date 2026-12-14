@@ -101,6 +101,8 @@ img { max-width: 100%; }
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
 }
 .hero-logo { width: 240px; height: auto; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .5)); }
+.hero-title { margin: 0; font-size: 52px; font-weight: 700; line-height: 1.1; color: var(--text); text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
+.hero-stats { margin: -8px 0 0; font-size: 20px; font-weight: 500; color: var(--race-yellow); }
 .hero-desc { margin: 0; font-size: 21px; line-height: 1.55; color: var(--text); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
 .cta {
   display: inline-flex; align-items: center; gap: 10px;
@@ -125,7 +127,8 @@ img { max-width: 100%; }
   display: grid; grid-template-columns: auto 1fr; align-items: center;
   column-gap: 40px; row-gap: 16px;
 }
-.hero--compact .hero-logo { width: 170px; grid-row: span 3; }
+.hero--compact .hero-logo { width: 170px; grid-row: span 4; }
+.hero--compact .hero-stats { margin: -6px 0 0; }
 .hero--compact .hero-desc { font-size: 19px; max-width: 640px; }
 .hero--compact .cta { justify-self: start; }
 .hero--compact .cta-note { margin: 0; }
@@ -309,6 +312,8 @@ img { max-width: 100%; }
   .hero-content { width: auto; margin: 0 var(--pad); padding: 120px 0 28px; gap: 16px; }
   .hero-logo { width: 150px; }
   .hero-desc { font-size: 17px; }
+  .hero-title { font-size: 34px; }
+  .hero-stats { font-size: 17px; }
   .cta { height: 50px; font-size: 20px; padding: 0 24px; }
   .tablist { gap: 24px; }
   .tablist [role="tab"] { font-size: 20px; padding: 18px 0 14px; }
@@ -325,6 +330,8 @@ img { max-width: 100%; }
 @media (max-width: 767px) {
   .hero--compact .hero-content { padding: 24px 0; column-gap: 16px; row-gap: 12px; align-items: start; }
   .hero--compact .hero-logo { width: 84px; grid-row: auto; }
+  .hero--compact .hero-title { align-self: center; }
+  .hero--compact .hero-stats { grid-column: 1 / -1; margin: -4px 0 0; }
   .hero--compact .hero-desc { font-size: 15px; grid-column: 1 / -1; }
   .hero--compact .cta { grid-column: 1 / -1; }
   .hero--compact .cta-note { grid-column: 1 / -1; }
