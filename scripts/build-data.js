@@ -63,6 +63,7 @@ function main() {
       title: v.title,
       meta: v.meta,
       desc: v.desc,
+      history: v.history || '',
       duration: v.duration,
       driveId: v.driveId || null,
       youtubeId: v.youtubeId || null,

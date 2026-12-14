@@ -245,6 +245,7 @@ img { max-width: 100%; }
 
 .card-meta { margin: 14px 0 4px; font-size: 17px; color: var(--text-dim); }
 .card-title { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.3; }
+.card-history { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--text-faint); }
 .card.is-soon { cursor: default; }
 .card.is-soon .thumb .placeholder img, .card.is-soon .thumb img.cover { opacity: .45; }
 .card.is-soon .card-meta, .card.is-soon .card-title { opacity: .6; }
@@ -325,6 +326,7 @@ img { max-width: 100%; }
   .tabs-wrap { margin-bottom: 28px; }
   .card-meta { font-size: 15px; margin-top: 10px; }
   .card-title { font-size: 18px; }
+  .card-history { font-size: 14px; }
   .modal { padding: 12px; }
   /* Drive's phone player adds a top bar inside the frame; a taller box keeps the video and its controls centred */
   .video-box.is-drive { aspect-ratio: 4 / 3; }

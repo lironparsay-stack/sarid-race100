@@ -18,6 +18,7 @@
       title: v.title,
       meta: v.meta || '',
       desc: v.desc || '',
+      history: v.history || '',
       duration: v.duration || '',
       thumb: v.thumb || (yt ? 'https://img.youtube.com/vi/' + encodeURIComponent(yt) + '/hqdefault.jpg' : null),
     };
@@ -108,6 +109,8 @@
 
     if (item.meta) card.appendChild(el('p', 'card-meta', item.meta));
     card.appendChild(el('h3', 'card-title', item.title));
+    // Optional one-line history note (xlsx column "היסטוריה"); nothing is shown when it's empty.
+    if (item.history) card.appendChild(el('p', 'card-history', item.history));
     if (!playable) card.appendChild(el('span', 'sr-only', '(הסרטון יעלה בקרוב)'));
 
     li.appendChild(card);
