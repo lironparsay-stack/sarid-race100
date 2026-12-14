@@ -4,7 +4,7 @@
 
   var DATA = window.RACE_DATA || { partA: [], partB: [], auditions: [], pairs: [], hero: null };
   var LOGO = 'assets/logo.webp';
-  var TABS = ['part-a', 'part-b', 'pairs', 'auditions'];
+  var TABS = ['pairs', 'auditions', 'part-a', 'part-b'];
 
   // ---------- Normalize data into card items ----------
   function videoItem(v) {
@@ -149,6 +149,7 @@
     }
     cta.addEventListener('click', function () {
       if (!race.length) return;
+      selectTab('part-a', { updateHash: true }); // the race starts in part A
       openPlayer(race, 0, cta); // first playable video in race order (video 1 once it has a link)
     });
   }
