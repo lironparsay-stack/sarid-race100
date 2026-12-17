@@ -81,9 +81,8 @@ img { max-width: 100%; }
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
 }
 .hero-logo { width: 240px; height: auto; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .5)); }
-/* Hero text: one phrase per line on wide screens; balanced wrapping on phones */
-.hero-desc { text-wrap: balance; }
-@media (max-width: 767px) { .hero-desc .br-wide { display: none; } }
+/* Hero text: no single word left alone on the last line */
+.hero-desc { text-wrap: pretty; }
 .hero-title { margin: 0; font-size: 52px; font-weight: 700; line-height: 1.1; color: var(--text); text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
 .hero-stats { margin: -8px 0 0; font-size: 20px; font-weight: 500; color: var(--race-yellow); }
 .hero-desc { margin: 0; font-size: 21px; line-height: 1.55; color: var(--text); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
@@ -251,7 +250,9 @@ img { max-width: 100%; }
 .site-footer p { margin: 0; }
 .footer-title { color: var(--text); font-weight: 600; font-size: 18px; }
 .site-footer p { max-width: 900px; margin-inline: auto; }
-.footer-thanks { margin-top: 12px !important; margin-bottom: 12px !important; }
+.footer-thanks { margin: 16px auto; max-width: 900px; display: flex; flex-direction: column; gap: 10px; }
+.footer-thanks p { text-wrap: pretty; }
+.footer-closing { color: var(--text); font-weight: 600; margin-top: 4px !important; }
 .footer-note { color: var(--text-faint); font-size: 14px; }
 
 /* ---------- Player modal (spec §3.1) ---------- */

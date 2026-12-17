@@ -4,7 +4,7 @@
 
   var DATA = window.RACE_DATA || { partA: [], partB: [], auditions: [], pairs: [], hero: null };
   var LOGO = 'assets/logo.webp';
-  var TABS = ['pairs', 'auditions', 'part-a', 'part-b', 'gallery'];
+  var TABS = ['part-a', 'part-b', 'gallery', 'pairs', 'auditions']; // first = default tab
 
   // ---------- Normalize data into card items ----------
   function videoItem(v) {
