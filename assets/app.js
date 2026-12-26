@@ -27,6 +27,7 @@
   function pairItem(p) {
     return {
       kind: 'youtube',
+      vertical: true, // the pairs' videos are portrait (phone) clips: tall player
       id: p.youtubeId || null,
       num: p.num,
       title: p.team,
@@ -263,6 +264,7 @@
     frame.title = 'נגן וידאו: ' + item.title;
     frame.src = embedUrl(item);
     frame.parentNode.classList.toggle('is-drive', item.kind === 'drive');
+    modal.classList.toggle('is-vertical', !!item.vertical);
     btnPrev.disabled = index <= 0;
     btnNext.disabled = index >= current.list.length - 1;
     mPos.textContent = (index + 1) + ' / ' + current.list.length;
@@ -310,6 +312,8 @@
       var fn = frame.requestFullscreen || frame.webkitRequestFullscreen;
       if (!fn) return;
       var lock = function () {
+        var item = current.list[current.index];
+        if (item && item.vertical) return; // portrait clips stay portrait
         try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {}
       };
       try {
