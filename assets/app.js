@@ -106,6 +106,12 @@
       b.setAttribute('aria-hidden', 'true');
       thumb.appendChild(b);
     }
+    if (playable) {
+      // Play icon, so a video card doesn't look like a plain photo.
+      var play = el('span', 'play-icon');
+      play.setAttribute('aria-hidden', 'true');
+      thumb.appendChild(play);
+    }
     if (!playable) thumb.appendChild(el('span', 'badge-soon', 'בקרוב'));
     card.appendChild(thumb);
 
